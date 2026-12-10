@@ -7,50 +7,50 @@ import streamlit as st
 DB_PATH = "student_performance.db"
 CSV_PATH = "StudentPerformanceFactors.csv"
 
-CHALKBOARD_CSS = """
+APP_CSS = """
 <style>
 .stApp {
-    background-color: #0b3d0b;
-    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 6px 6px;
-    color: #f5f5f0;
+    background-color: #ffffff;
+    color: #000000;
 }
 h1, h2, h3, h4, h5, h6, p, label, span, div {
-    color: #f5f5f0 !important;
-    font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", monospace;
+    color: #000000 !important;
 }
 section[data-testid="stSidebar"] {
-    background-color: #134d13;
-    border-right: 3px dashed #f5f5f0;
+    background-color: #f7f7f7;
+    border-right: 1px solid #000000;
 }
 div[data-testid="stMetric"] {
-    background-color: #134d13;
-    border: 2px dashed #f5f5f0;
-    border-radius: 10px;
+    background-color: #f7f7f7;
+    border: 1px solid #000000;
+    border-radius: 6px;
     padding: 10px;
 }
 .stButton>button, .stDownloadButton>button {
-    background-color: #f5f5f0;
-    color: #0b3d0b;
-    border: 2px dashed #0b3d0b;
-    border-radius: 8px;
-    font-weight: bold;
+    background-color: #000000;
+    color: #ffffff !important;
+    border: 1px solid #000000;
+    border-radius: 6px;
+    font-weight: 600;
+}
+.stButton>button *, .stDownloadButton>button * {
+    color: #ffffff !important;
 }
 div[data-testid="stForm"] {
-    background-color: #0f4a0f;
-    border: 2px dashed #f5f5f0;
-    border-radius: 12px;
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 8px;
     padding: 15px;
 }
 hr {
-    border-top: 2px dashed #f5f5f0;
+    border-top: 1px solid #000000;
 }
 .stTabs [data-baseweb="tab"] {
-    color: #f5f5f0;
+    color: #000000;
 }
 thead tr th {
-    background-color: #134d13 !important;
-    color: #f5f5f0 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
 }
 </style>
 """
@@ -200,7 +200,7 @@ def delete_student(student_id):
 
 
 st.set_page_config(page_title="Student Performance Analytics and Management System", layout="wide")
-st.markdown(CHALKBOARD_CSS, unsafe_allow_html=True)
+st.markdown(APP_CSS, unsafe_allow_html=True)
 
 raw_df = load_raw_dataset()
 init_database(raw_df)
@@ -214,18 +214,18 @@ tab1, tab2, tab3 = st.tabs([
 
 with tab1:
     st.subheader("First Ten Student Records")
-    st.dataframe(raw_df.head(10), use_container_width=True)
+    st.dataframe(raw_df.head(10), width='stretch')
 
     st.subheader("Dataset Information")
     info_col1, info_col2 = st.columns(2)
     with info_col1:
         st.write(f"Rows: **{raw_df.shape[0]}**  |  Columns: **{raw_df.shape[1]}**")
         st.write("Column data types")
-        st.dataframe(raw_df.dtypes.astype(str).rename("dtype"), use_container_width=True)
+        st.dataframe(raw_df.dtypes.astype(str).rename("dtype"), width='stretch')
     with info_col2:
         st.write("Missing values per column (before cleaning)")
         original_df = pd.read_csv(CSV_PATH)
-        st.dataframe(original_df.isnull().sum().rename("missing_count"), use_container_width=True)
+        st.dataframe(original_df.isnull().sum().rename("missing_count"), width='stretch')
         st.success("Missing categorical values were filled with the most frequent value in each column.")
 
     st.subheader("NumPy Calculations on Exam_Score and Hours_Studied")
@@ -250,7 +250,7 @@ with tab1:
     st.subheader("Engineered Columns")
     st.dataframe(
         raw_df[["Hours_Studied", "Exam_Score", "Study_Efficiency", "Performance_Category"]].head(10),
-        use_container_width=True,
+        width='stretch',
     )
 
 with tab2:
@@ -285,22 +285,21 @@ with tab2:
     st.write(f"Showing **{len(filtered_df)}** of {len(raw_df)} students after filtering.")
 
     st.subheader("Visualizations")
-    chart_bg = "#0b3d0b"
     plt.rcParams.update({
-        "figure.facecolor": chart_bg,
-        "axes.facecolor": chart_bg,
-        "axes.edgecolor": "#f5f5f0",
-        "axes.labelcolor": "#f5f5f0",
-        "text.color": "#f5f5f0",
-        "xtick.color": "#f5f5f0",
-        "ytick.color": "#f5f5f0",
+        "figure.facecolor": "#ffffff",
+        "axes.facecolor": "#ffffff",
+        "axes.edgecolor": "#000000",
+        "axes.labelcolor": "#000000",
+        "text.color": "#000000",
+        "xtick.color": "#000000",
+        "ytick.color": "#000000",
     })
 
     v1, v2 = st.columns(2)
     with v1:
         fig, ax = plt.subplots()
         gender_avg = filtered_df.groupby("Gender")["Exam_Score"].mean()
-        ax.bar(gender_avg.index, gender_avg.values, color="#8bc34a", edgecolor="#f5f5f0")
+        ax.bar(gender_avg.index, gender_avg.values, color="#ffffff", edgecolor="#000000", linewidth=1.5)
         ax.set_title("Average Exam Score by Gender")
         ax.set_ylabel("Average Exam Score")
         st.pyplot(fig)
@@ -310,8 +309,9 @@ with tab2:
         category_counts = filtered_df["Performance_Category"].value_counts()
         ax.pie(
             category_counts.values, labels=category_counts.index, autopct="%1.1f%%",
-            colors=["#8bc34a", "#c8e6a0", "#dff5c8"],
-            wedgeprops={"edgecolor": "#f5f5f0"},
+            colors=["#000000", "#808080", "#ffffff"],
+            textprops={"color": "#000000"},
+            wedgeprops={"edgecolor": "#000000", "linewidth": 1.5},
         )
         ax.set_title("Performance Category Distribution")
         st.pyplot(fig)
@@ -319,7 +319,7 @@ with tab2:
     v3, v4 = st.columns(2)
     with v3:
         fig, ax = plt.subplots()
-        ax.hist(filtered_df["Exam_Score"], bins=20, color="#8bc34a", edgecolor="#f5f5f0")
+        ax.hist(filtered_df["Exam_Score"], bins=20, color="#ffffff", edgecolor="#000000", linewidth=1.2)
         ax.set_title("Exam Score Distribution")
         ax.set_xlabel("Exam Score")
         ax.set_ylabel("Number of Students")
@@ -327,7 +327,7 @@ with tab2:
 
     with v4:
         fig, ax = plt.subplots()
-        ax.scatter(filtered_df["Hours_Studied"], filtered_df["Exam_Score"], color="#8bc34a", alpha=0.5)
+        ax.scatter(filtered_df["Hours_Studied"], filtered_df["Exam_Score"], facecolors="none", edgecolors="#000000", alpha=0.6)
         ax.set_title("Hours Studied vs Exam Score")
         ax.set_xlabel("Hours Studied")
         ax.set_ylabel("Exam Score")
@@ -336,7 +336,7 @@ with tab2:
     st.subheader("Average Exam Score by Parental Involvement")
     summary_table = filtered_df.groupby("Parental_Involvement")["Exam_Score"].mean().round(2).reset_index()
     summary_table.columns = ["Parental Involvement", "Average Exam Score"]
-    st.dataframe(summary_table, use_container_width=True)
+    st.dataframe(summary_table, width='stretch')
 
     st.download_button(
         "⬇️ Download Filtered Records as CSV",
@@ -348,7 +348,7 @@ with tab2:
 with tab3:
     st.subheader("Student Records")
     students_df = fetch_all_students()
-    st.dataframe(students_df, use_container_width=True, height=300)
+    st.dataframe(students_df, width='stretch', height=300)
 
     st.subheader("🔍 Search by Student ID")
     search_id = st.text_input("Enter Student ID to search", key="search_box")
@@ -357,7 +357,7 @@ with tab3:
         if result.empty:
             st.warning("No student found with that ID.")
         else:
-            st.dataframe(result, use_container_width=True)
+            st.dataframe(result, width='stretch')
 
     st.divider()
     create_col, update_col, delete_col = st.columns(3)
