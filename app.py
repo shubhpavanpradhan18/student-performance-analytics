@@ -227,11 +227,11 @@ st.markdown(APP_CSS, unsafe_allow_html=True)
 raw_df = load_raw_dataset()
 init_database(raw_df)
 
-st.title("📚 Student Performance Analytics and Management System")
+st.title("Student Performance Analytics and Management System")
 st.caption("Built with NumPy, Pandas, Matplotlib, SQLite and Streamlit")
 
 tab1, tab2, tab3 = st.tabs([
-    "🧮 NumPy & Pandas", "📊 Exploration & Visuals", "🗄️ Database & CRUD"
+    "NumPy & Pandas", "Exploration & Visuals", "Database & CRUD"
 ])
 
 with tab1:
@@ -372,7 +372,7 @@ with tab2:
     st.dataframe(summary_table, width='stretch')
 
     st.download_button(
-        "⬇️ Download Filtered Records as CSV",
+        "Download Filtered Records as CSV",
         data=filtered_df.to_csv(index=False).encode("utf-8"),
         file_name="filtered_student_records.csv",
         mime="text/csv",
@@ -383,7 +383,7 @@ with tab3:
     students_df = fetch_all_students()
     st.dataframe(students_df, width='stretch', height=300)
 
-    st.subheader("🔍 Search by Student ID")
+    st.subheader("Search by Student ID")
     search_id = st.text_input("Enter Student ID to search", key="search_box")
     if search_id:
         result = fetch_student_by_id(search_id.strip())
@@ -396,7 +396,7 @@ with tab3:
     create_col, update_col, delete_col = st.columns(3)
 
     with create_col:
-        st.subheader("➕ Add Student")
+        st.subheader("Add Student")
         with st.form("add_student_form", clear_on_submit=True):
             gender = st.selectbox("Gender", ["Male", "Female"])
             age = st.number_input("Age", min_value=10, max_value=30, value=18)
@@ -440,7 +440,7 @@ with tab3:
                 st.rerun()
 
     with update_col:
-        st.subheader("✏️ Update Student")
+        st.subheader("Update Student")
         update_id = st.text_input("Student ID to update", key="update_box")
         if update_id:
             existing = fetch_student_by_id(update_id.strip())
@@ -473,7 +473,7 @@ with tab3:
                         st.rerun()
 
     with delete_col:
-        st.subheader("🗑️ Delete Student")
+        st.subheader("Delete Student")
         delete_id = st.text_input("Student ID to delete", key="delete_box")
         if st.button("Delete Record"):
             if delete_id:
