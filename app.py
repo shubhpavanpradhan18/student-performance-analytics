@@ -295,11 +295,19 @@ with tab2:
         "ytick.color": "#000000",
     })
 
+    bar_palette = ["#2563eb", "#f97316", "#10b981", "#8b5cf6"]
+    pie_palette = ["#14b8a6", "#f97316", "#6366f1", "#ec4899"]
+    hist_color = "#7c3aed"
+    scatter_color = "#0d9488"
+
     v1, v2 = st.columns(2)
     with v1:
         fig, ax = plt.subplots()
         gender_avg = filtered_df.groupby("Gender")["Exam_Score"].mean()
-        ax.bar(gender_avg.index, gender_avg.values, color="#ffffff", edgecolor="#000000", linewidth=1.5)
+        ax.bar(
+            gender_avg.index, gender_avg.values,
+            color=bar_palette[: len(gender_avg)], edgecolor="#000000", linewidth=1.2,
+        )
         ax.set_title("Average Exam Score by Gender")
         ax.set_ylabel("Average Exam Score")
         st.pyplot(fig)
@@ -309,9 +317,9 @@ with tab2:
         category_counts = filtered_df["Performance_Category"].value_counts()
         ax.pie(
             category_counts.values, labels=category_counts.index, autopct="%1.1f%%",
-            colors=["#000000", "#808080", "#ffffff"],
+            colors=pie_palette[: len(category_counts)],
             textprops={"color": "#000000"},
-            wedgeprops={"edgecolor": "#000000", "linewidth": 1.5},
+            wedgeprops={"edgecolor": "#ffffff", "linewidth": 1.5},
         )
         ax.set_title("Performance Category Distribution")
         st.pyplot(fig)
@@ -319,7 +327,7 @@ with tab2:
     v3, v4 = st.columns(2)
     with v3:
         fig, ax = plt.subplots()
-        ax.hist(filtered_df["Exam_Score"], bins=20, color="#ffffff", edgecolor="#000000", linewidth=1.2)
+        ax.hist(filtered_df["Exam_Score"], bins=20, color=hist_color, edgecolor="#000000", linewidth=1.0, alpha=0.85)
         ax.set_title("Exam Score Distribution")
         ax.set_xlabel("Exam Score")
         ax.set_ylabel("Number of Students")
@@ -327,7 +335,10 @@ with tab2:
 
     with v4:
         fig, ax = plt.subplots()
-        ax.scatter(filtered_df["Hours_Studied"], filtered_df["Exam_Score"], facecolors="none", edgecolors="#000000", alpha=0.6)
+        ax.scatter(
+            filtered_df["Hours_Studied"], filtered_df["Exam_Score"],
+            c=scatter_color, edgecolors="#000000", linewidth=0.4, alpha=0.65,
+        )
         ax.set_title("Hours Studied vs Exam Score")
         ax.set_xlabel("Hours Studied")
         ax.set_ylabel("Exam Score")
