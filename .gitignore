@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+student_performance.db
+.DS_Store
+venv/
+.venv/
