@@ -55,29 +55,24 @@ thead tr th {
 div[data-testid="stMultiSelect"] > div > div {
     border-radius: 6px;
 }
-div[data-testid="column"]:nth-of-type(1) div[data-baseweb="tag"] {
+div[data-testid="stColumn"]:nth-of-type(1) span[data-tag] {
     background-color: #2563eb !important;
-    border-color: #2563eb !important;
 }
-div[data-testid="column"]:nth-of-type(2) div[data-baseweb="tag"] {
+div[data-testid="stColumn"]:nth-of-type(2) span[data-tag] {
     background-color: #0d9488 !important;
-    border-color: #0d9488 !important;
 }
-div[data-testid="column"]:nth-of-type(3) div[data-baseweb="tag"] {
+div[data-testid="stColumn"]:nth-of-type(3) span[data-tag] {
     background-color: #f97316 !important;
-    border-color: #f97316 !important;
 }
-div[data-testid="column"]:nth-of-type(4) div[data-baseweb="tag"] {
+div[data-testid="stColumn"]:nth-of-type(4) span[data-tag] {
     background-color: #7c3aed !important;
-    border-color: #7c3aed !important;
 }
-div[data-baseweb="tag"] span, div[data-baseweb="tag"] svg {
+span[data-tag] {
+    border-radius: 6px !important;
     color: #ffffff !important;
-    fill: #ffffff !important;
 }
-div[data-testid="stMultiSelect"] div[data-baseweb="select"]:focus-within > div {
-    border-color: #2563eb !important;
-    box-shadow: none !important;
+span[data-tag] svg {
+    stroke: #ffffff !important;
 }
 </style>
 """
