@@ -228,7 +228,6 @@ raw_df = load_raw_dataset()
 init_database(raw_df)
 
 st.title("Student Performance Analytics and Management System")
-st.caption("Built with NumPy, Pandas, Matplotlib, SQLite and Streamlit")
 
 tab1, tab2, tab3 = st.tabs([
     "NumPy & Pandas", "Exploration & Visuals", "Database & CRUD"
