@@ -10,69 +10,69 @@ CSV_PATH = "StudentPerformanceFactors.csv"
 APP_CSS = """
 <style>
 .stApp {
-    background-color: #ffffff;
-    color: #000000;
+    background-color: #fbf7f1;
+    color: #332b22;
 }
 h1, h2, h3, h4, h5, h6, p, label, span, div {
-    color: #000000 !important;
+    color: #332b22 !important;
 }
 section[data-testid="stSidebar"] {
-    background-color: #f7f7f7;
-    border-right: 1px solid #000000;
+    background-color: #f1e7d8;
+    border-right: 1px solid #c9b79c;
 }
 div[data-testid="stMetric"] {
-    background-color: #f7f7f7;
-    border: 1px solid #000000;
-    border-radius: 6px;
+    background-color: #f6ede0;
+    border: 1px solid #d8c6a8;
+    border-radius: 8px;
     padding: 10px;
 }
 .stButton>button, .stDownloadButton>button {
-    background-color: #000000;
-    color: #ffffff !important;
-    border: 1px solid #000000;
-    border-radius: 6px;
+    background-color: #8a5a3f;
+    color: #fdf6ee !important;
+    border: 1px solid #8a5a3f;
+    border-radius: 8px;
     font-weight: 600;
 }
 .stButton>button *, .stDownloadButton>button * {
-    color: #ffffff !important;
+    color: #fdf6ee !important;
 }
 div[data-testid="stForm"] {
-    background-color: #ffffff;
-    border: 1px solid #000000;
-    border-radius: 8px;
+    background-color: #fdf9f3;
+    border: 1px solid #d8c6a8;
+    border-radius: 10px;
     padding: 15px;
 }
 hr {
-    border-top: 1px solid #000000;
+    border-top: 1px solid #d8c6a8;
 }
 .stTabs [data-baseweb="tab"] {
-    color: #000000;
+    color: #332b22;
 }
 thead tr th {
-    background-color: #000000 !important;
-    color: #ffffff !important;
+    background-color: #6f5640 !important;
+    color: #fdf6ee !important;
 }
 div[data-testid="stMultiSelect"] > div > div {
-    border-radius: 6px;
+    border-radius: 8px;
 }
 div[data-testid="stColumn"]:nth-of-type(1) span[data-tag] {
-    background-color: #2563eb !important;
+    background-color: #b5563c !important;
 }
 div[data-testid="stColumn"]:nth-of-type(2) span[data-tag] {
-    background-color: #0d9488 !important;
+    background-color: #5c7a52 !important;
 }
 div[data-testid="stColumn"]:nth-of-type(3) span[data-tag] {
-    background-color: #f97316 !important;
+    background-color: #c98a2c !important;
 }
 div[data-testid="stColumn"]:nth-of-type(4) span[data-tag] {
-    background-color: #7c3aed !important;
+    background-color: #7a4b6b !important;
 }
 span[data-tag] {
-    border-radius: 6px !important;
-    color: #ffffff !important;
+    border-radius: 8px !important;
+    color: #fdf6ee !important;
 }
 span[data-tag] svg {
-    stroke: #ffffff !important;
+    stroke: #fdf6ee !important;
 }
 </style>
 """
@@ -307,19 +307,19 @@ with tab2:
 
     st.subheader("Visualizations")
     plt.rcParams.update({
-        "figure.facecolor": "#ffffff",
-        "axes.facecolor": "#ffffff",
-        "axes.edgecolor": "#000000",
-        "axes.labelcolor": "#000000",
-        "text.color": "#000000",
-        "xtick.color": "#000000",
-        "ytick.color": "#000000",
+        "figure.facecolor": "#fbf7f1",
+        "axes.facecolor": "#fdf9f3",
+        "axes.edgecolor": "#6f5640",
+        "axes.labelcolor": "#332b22",
+        "text.color": "#332b22",
+        "xtick.color": "#332b22",
+        "ytick.color": "#332b22",
     })
 
-    bar_palette = ["#2563eb", "#f97316", "#10b981", "#8b5cf6"]
-    pie_palette = ["#14b8a6", "#f97316", "#6366f1", "#ec4899"]
-    hist_color = "#7c3aed"
-    scatter_color = "#0d9488"
+    bar_palette = ["#b5563c", "#5c7a52", "#c98a2c", "#7a4b6b"]
+    pie_palette = ["#c98a2c", "#5c7a52", "#7a4b6b", "#b5563c"]
+    hist_color = "#7a4b6b"
+    scatter_color = "#5c7a52"
 
     v1, v2 = st.columns(2)
     with v1:
@@ -327,7 +327,7 @@ with tab2:
         gender_avg = filtered_df.groupby("Gender")["Exam_Score"].mean()
         ax.bar(
             gender_avg.index, gender_avg.values,
-            color=bar_palette[: len(gender_avg)], edgecolor="#000000", linewidth=1.2,
+            color=bar_palette[: len(gender_avg)], edgecolor="#6f5640", linewidth=1.2,
         )
         ax.set_title("Average Exam Score by Gender")
         ax.set_ylabel("Average Exam Score")
@@ -339,8 +339,8 @@ with tab2:
         ax.pie(
             category_counts.values, labels=category_counts.index, autopct="%1.1f%%",
             colors=pie_palette[: len(category_counts)],
-            textprops={"color": "#000000"},
-            wedgeprops={"edgecolor": "#ffffff", "linewidth": 1.5},
+            textprops={"color": "#332b22"},
+            wedgeprops={"edgecolor": "#fdf9f3", "linewidth": 1.5},
         )
         ax.set_title("Performance Category Distribution")
         st.pyplot(fig)
@@ -348,7 +348,7 @@ with tab2:
     v3, v4 = st.columns(2)
     with v3:
         fig, ax = plt.subplots()
-        ax.hist(filtered_df["Exam_Score"], bins=20, color=hist_color, edgecolor="#000000", linewidth=1.0, alpha=0.85)
+        ax.hist(filtered_df["Exam_Score"], bins=20, color=hist_color, edgecolor="#6f5640", linewidth=1.0, alpha=0.85)
         ax.set_title("Exam Score Distribution")
         ax.set_xlabel("Exam Score")
         ax.set_ylabel("Number of Students")
@@ -358,7 +358,7 @@ with tab2:
         fig, ax = plt.subplots()
         ax.scatter(
             filtered_df["Hours_Studied"], filtered_df["Exam_Score"],
-            c=scatter_color, edgecolors="#000000", linewidth=0.4, alpha=0.65,
+            c=scatter_color, edgecolors="#6f5640", linewidth=0.4, alpha=0.65,
         )
         ax.set_title("Hours Studied vs Exam Score")
         ax.set_xlabel("Hours Studied")
